@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "MaxRes Image Downloader",
+  "version": "1.1.0",
+  "description": "Download any image on the screen at the highest possible resolution with smart CDN upgrading, srcset detection, and an interactive screen picker.",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MaxRes Image Downloader",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["resolver.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "toggle-picker": {
+      "suggested_key": {
+        "default": "Alt+Shift+I"
+      },
+      "description": "Activate screen image picker to download at highest resolution"
+    }
+  }
+}
