@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaxRes Image Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" class="brand-icon">
+        <div class="brand-text">
+          <h1>MaxRes <span id="versionTag" class="version-tag"></span></h1>
+          <span id="countBadge" class="count-badge">Scanning…</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="icon-btn" title="Rescan page images" aria-label="Rescan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+        <button id="pickBtn" class="btn-primary" title="Click any image on the page to download at max resolution (Alt+Shift+I)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="12" y1="3" x2="12" y2="7"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+            <line x1="3" y1="12" x2="7" y2="12"/>
+            <line x1="17" y1="12" x2="21" y2="12"/>
+          </svg>
+          Pick on Screen
+        </button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Filter by URL, alt text…" autocomplete="off">
+        <select id="minSizeSelect" title="Minimum image dimension">
+          <option value="0">Any size</option>
+          <option value="100">100px+</option>
+          <option value="200" selected>200px+</option>
+          <option value="400">400px+</option>
+          <option value="800">800px+</option>
+          <option value="1200">1200px+</option>
+        </select>
+        <select id="formatSelect" title="Filter by format">
+          <option value="ALL">All</option>
+          <option value="JPG">JPG</option>
+          <option value="PNG">PNG</option>
+          <option value="WEBP">WEBP</option>
+          <option value="GIF">GIF</option>
+          <option value="SVG">SVG</option>
+          <option value="AVIF">AVIF</option>
+        </select>
+      </div>
+
+      <div class="options-row">
+        <label class="toggle">
+          <input id="autoUpgradeToggle" type="checkbox" checked>
+          <span>Auto-upgrade &amp; verify pixels</span>
+        </label>
+        <div class="select-actions">
+          <select id="sourceSelect" class="mini-select" title="Filter by discovery source">
+            <option value="SMART" selected>Main (Smart)</option>
+            <option value="ALL">All (incl. net/script)</option>
+            <option value="img">DOM &lt;img&gt;</option>
+            <option value="meta">Meta / JSON-LD</option>
+            <option value="script">Inline Script</option>
+            <option value="shadow">Shadow DOM</option>
+            <option value="background">CSS / ::before</option>
+            <option value="video">Video Poster</option>
+            <option value="network">Network</option>
+          </select>
+          <button id="selectAllBtn" class="text-btn">All</button>
+          <button id="clearSelBtn" class="text-btn">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="gallery" class="gallery"></main>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <p id="emptyTitle">No matching images found</p>
+      <span id="emptySubtitle">Try lowering the minimum size filter or use Pick on Screen.</span>
+    </div>
+
+    <footer class="footer">
+      <span id="statusText" class="status-text">Ready</span>
+      <button id="downloadSelectedBtn" class="btn-batch" disabled>
+        Download Selected (0)
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
